@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Protocol">
+  <meta name="theme-color" content="#171614">
+  <title>Volume Protocol</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#171614; --surface:#1c1b19; --surface2:#201f1d; --border:#393836; --divider:#262523; --text:#cdccca; --muted:#797876; --primary:#4f98a3; --primaryDim:#1e3f3f; --success:#6daa45; --warn:#e8af34; --error:#dd6974; --r:16px; --r2:12px; --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; }
+    [data-theme="light"] { --bg:#f7f6f2; --surface:#f9f8f5; --surface2:#fbfbf9; --border:#d4d1ca; --divider:#dcd9d5; --text:#28251d; --muted:#7a7974; --primary:#01696f; --primaryDim:#cedcd8; --success:#437a22; --warn:#d19900; --error:#a12c7b; }
+    *{box-sizing:border-box} html{-webkit-text-size-adjust:none;text-size-adjust:none} body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);padding-bottom:88px} button{font:inherit} .header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--bg);border-bottom:1px solid var(--divider)} .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}.brand .dot{width:28px;height:28px;border-radius:50%;background:var(--primary)} .main{max-width:720px;margin:0 auto;padding:16px}.banner,.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:0 8px 28px rgba(0,0,0,.15)} .banner{padding:16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}.small{font-size:12px;color:var(--muted)} .big{font-size:28px;font-weight:700} .progress{font-family:'DM Mono',monospace;font-size:18px;color:var(--primary);font-weight:700}.section{margin-bottom:18px}.time{display:inline-block;margin:0 0 8px 4px;padding:4px 10px;border-radius:999px;background:var(--primaryDim);color:var(--primary);font:600 12px 'DM Mono',monospace}.card h3{margin:0;padding:14px 16px;border-bottom:1px solid var(--divider);font-size:16px}.list{padding:6px 0}.item{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-top:1px solid var(--divider)} .item:first-child{border-top:none}.check{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);flex:0 0 auto;margin-top:2px}.name{font-weight:600;font-size:14px}.dose{font-size:12px;color:var(--muted);margin-top:2px}.tag{margin-left:auto;white-space:nowrap;font-size:10px;padding:3px 7px;border-radius:999px;background:var(--primaryDim);color:var(--primary)} .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--surface);border-top:1px solid var(--divider)} .tab{flex:1;border:0;background:none;padding:10px 6px;color:var(--muted);font-size:11px;font-weight:600} .tab.active{color:var(--primary)} .page{display:none}.page.active{display:block}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini{padding:12px;border-radius:12px;background:var(--surface2);border:1px solid var(--border)} .waterbtn{padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:12px}.waterbtn.done{background:var(--primaryDim);color:var(--primary);border-color:var(--primary)} .weekbar{display:flex;gap:8px;margin-bottom:12px}.weekbar button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--muted)} .weekbar button.active{background:var(--primaryDim);color:var(--primary);border-color:var(--primary)} .note{padding:14px 16px;line-height:1.5;font-size:13px;color:var(--muted)} .ok{color:var(--success)} .warn{color:var(--warn)} .err{color:var(--error)}
+  </style>
+</head>
+<body>
+<header class="header"><div class="brand"><div class="dot"></div>Volume Protocol</div><button id="themeBtn" style="background:none;border:0;color:var(--text);font-size:18px">◐</button></header>
+<main class="main">
+  <section id="today" class="page active">
+    <div class="banner"><div><div class="small" id="dateText"></div><div class="big" id="dayText">Today</div></div><div><div class="small" style="text-align:right">Completion</div><div class="progress" id="progressText">0%</div></div></div>
+    <div class="section"><div class="time">05:35</div><div class="card"><h3>Optimised Morning Drink — 550ml</h3><div class="list">
+      <div class="item"><div class="check"></div><div><div class="name">Pineapple + Kiwi + Lemon</div><div class="dose">120g + 75g + 15g — taste & antioxidants</div></div></div>
+      <div class="item"><div class="check"></div><div><div class="name">Celery + Fresh Parsley</div><div class="dose">50g + 15g — taste freshener</div></div><div class="tag">added</div></div>
+      <div class="item"><div class="check"></div><div><div class="name">Spinach</div><div class="dose">50g — increased from 30g</div></div><div class="tag">dose ↑</div></div>
+      <div class="item"><div class="check"></div><div><div class="name">Coconut water + water</div><div class="dose">250ml + 300ml — electrolyte hydration</div></div></div>
+    </div></div></div>
+    <div class="section"><div class="time">06:00</div><div class="card"><h3>Morning Supplements</h3><div class="list">
+      <div class="item"><div class="check"></div><div><div class="name">Zinc Picolinate</div><div class="dose">15mg — reduced from 25mg</div></div><div class="tag">fixed</div></div>
+      <div class="item"><div class="check"></div><div><div class="name">Pygeum</div><div class="dose">100mg — prostatic fluid support</div></div></div>
+      <div class="item"><div class="check"></div><div><div class="name">Bromelain</div><div class="dose">500mg</div></div></div>
+      <div class="item"><div class="check"></div><div><div class="name">Liquid Chlorophyll</div><div class="dose">100mg</div></div></div>
+      <div class="item"><div class="check"></div><div><div class="name">Vegan D3 + K2 MK-7</div><div class="dose">4000 IU + 100mcg</div></div></div>
+      <div class="item"><div class="check"></div><div><div class="name">Tadalafil</div><div class="dose">5mg or 10mg alternating</div></div><div class="tag">pde5i</div></div>
+    </div></div></div>
+    <div class="section"><div class="time">13:00</div><div class="card"><h3>Afternoon Supplements</h3><div class="list">
+      <div class="item"><div class="check"></div><div><div class="name">Maca Root</div><div class="dose">1.5g</div></div></div>
+      <div class="item"><div class="check"></div><div><div class="name">Vitamin C</div><div class="dose">1000mg</div></div></div>
+      <div class="item"><div class="check"></div><div><div class="name">Vegan Algae Oil Omega-3</div><div class="dose">1g DHA/EPA</div></div><div class="tag">vegan</div></div>
+      <div class="item"><div class="check"></div><div><div class="name">Sunflower Lecithin</div><div class="dose">600mg</div></div></div>
+      <div class="item"><div class="check"></div><div><div class="name">CoQ10 Ubiquinol (Vegan)</div><div class="dose">100–200mg</div></div><div class="tag">new</div></div>
+      <div class="item"><div class="check"></div><div><div class="name">Vitamin E</div><div class="dose">200 IU</div></div><div class="tag">new</div></div>
+    </div></div></div>
+    <div class="section"><div class="time">17:45</div><div class="card"><h3>Pre-Workout</h3><div class="list"><div class="item"><div class="check"></div><div><div class="name">L-Citrulline Malate</div><div class="dose">3g on Tadalafil days / 6g on non-Tadalafil days</div></div><div class="tag">varies</div></div></div></div></div>
+    <div class="section"><div class="time">19:45</div><div class="card"><h3>Post-Workout</h3><div class="list"><div class="item"><div class="check"></div><div><div class="name">Fenugreek</div><div class="dose">500mg</div></div></div><div class="item"><div class="check"></div><div><div class="name">Zinc Picolinate</div><div class="dose">15mg — total zinc 30mg/day</div></div><div class="tag">fixed</div></div></div></div></div>
+    <div class="section"><div class="time">20:30</div><div class="card"><h3>Evening Supplements</h3><div class="list"><div class="item"><div class="check"></div><div><div class="name">Vegan Algae Oil Omega-3</div><div class="dose">1g DHA/EPA</div></div></div><div class="item"><div class="check"></div><div><div class="name">Magnesium Glycinate</div><div class="dose">300mg</div></div></div><div class="item"><div class="check"></div><div><div class="name">Sunflower Lecithin</div><div class="dose">600mg</div></div></div></div></div>
+  </section>
+
+  <section id="hydration" class="page">
+    <div class="card" style="padding:16px;margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-weight:700">Hydration Tracker</div><div class="progress" id="waterTotal">0 / 3700 ml</div></div><div id="waterGrid" class="grid2"></div></div>
+    <div class="card"><h3>Hydration Schedule</h3><div class="list">
+      <div class="item"><div><div class="name">05:35</div><div class="dose">550ml — morning drink</div></div></div>
+      <div class="item"><div><div class="name">05:45–07:00</div><div class="dose">150ml — top-up</div></div></div>
+      <div class="item"><div><div class="name">09:00–10:00</div><div class="dose">300ml</div></div></div>
+      <div class="item"><div><div class="name">12:30–13:30</div><div class="dose">300ml</div></div></div>
+      <div class="item"><div><div class="name">15:30</div><div class="dose">250ml</div></div></div>
+      <div class="item"><div><div class="name">17:00</div><div class="dose">200ml</div></div></div>
+      <div class="item"><div><div class="name">17:45</div><div class="dose">400ml</div></div></div>
+      <div class="item"><div><div class="name">18:30–19:30</div><div class="dose">600ml</div></div></div>
+      <div class="item"><div><div class="name">19:45</div><div class="dose">300ml</div></div></div>
+      <div class="item"><div><div class="name">20:30–22:00</div><div class="dose">450ml</div></div></div>
+    </div></div>
+  </section>
+
+  <section id="kegel" class="page">
+    <div class="weekbar"><button class="active" data-w="1">Wk 1–2</button><button data-w="3">Wk 3</button><button data-w="4">Wk 4</button><button data-w="5">Maint.</button></div>
+    <div id="kegelBox"></div>
+  </section>
+
+  <section id="taste" class="page">
+    <div class="card"><h3>Taste Strategy</h3><div class="note">Best practical approach: keep the morning drink daily for 3–5 consecutive days, stay well hydrated, and avoid alcohol, garlic, asparagus, red meat, processed food, and excess coffee.</div></div>
+    <div class="grid2" style="margin-top:16px"><div class="card"><h3 class="ok">Eat more</h3><div class="note">Pineapple, kiwi, celery, parsley, citrus fruits, watermelon, cucumber, strawberries, bell peppers, mango.</div></div><div class="card"><h3 class="err">Avoid</h3><div class="note">Alcohol, garlic, onion, asparagus, red meat, processed food, excessive caffeine, smoking/vaping.</div></div></div>
+  </section>
+
+  <section id="info" class="page">
+    <div class="card"><h3>Safety fixes</h3><div class="note"><span class="ok">L-Arginine removed</span> because it was redundant and risky with Tadalafil. <span class="ok">Zinc reduced to 30mg/day</span>. <span class="warn">L-Citrulline capped at 3g on Tadalafil days</span>. <span class="ok">Sunflower lecithin specified instead of soy.</span></div></div>
+    <div class="card" style="margin-top:16px"><h3>Plant-based notes</h3><div class="note">Use algae oil for DHA/EPA, lichen/algae-sourced vitamin D3, vegan CoQ10, and sunflower lecithin. Lemon/Vitamin C helps offset reduced zinc absorption from phytate-rich plant foods.</div></div>
+    <div class="card" style="margin-top:16px"><h3>One-week reality check</h3><div class="note">Most realistic short-term gains come from hydration, pygeum, and especially a 2–3 day abstinence window before the target date. Kegel work mainly improves force and control; broader semen parameter changes typically take weeks.</div></div>
+  </section>
+</main>
+<nav class="tabs">
+  <button class="tab active" data-page="today">Today</button>
+  <button class="tab" data-page="hydration">Hydration</button>
+  <button class="tab" data-page="kegel">Kegel</button>
+  <button class="tab" data-page="taste">Taste</button>
+  <button class="tab" data-page="info">Info</button>
+</nav>
+<script>
+const tabs=[...document.querySelectorAll('.tab')], pages=[...document.querySelectorAll('.page')];
+tabs.forEach(btn=>btn.addEventListener('click',()=>{tabs.forEach(t=>t.classList.remove('active'));pages.forEach(p=>p.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.page).classList.add('active')}));
+document.getElementById('themeBtn').addEventListener('click',()=>{document.documentElement.setAttribute('data-theme',document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')});
+const now=new Date(), days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+document.getElementById('dateText').textContent=`${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`; document.getElementById('dayText').textContent=days[now.getDay()];
+const items=[...document.querySelectorAll('.item')]; items.forEach(i=>{const c=i.querySelector('.check'); if(c){i.addEventListener('click', e=>{if(e.target.closest('.waterbtn')) return; i.classList.toggle('done'); c.style.background=i.classList.contains('done')?'var(--success)':'transparent'; c.style.borderColor=i.classList.contains('done')?'var(--success)':'var(--border)'; updateProgress();})}});
+function updateProgress(){const done=document.querySelectorAll('.item.done').length; const total=document.querySelectorAll('#today .item').length; document.getElementById('progressText').textContent=Math.round((done/Math.max(total,1))*100)+'%'} updateProgress();
+const water=[['05:35',550],['05:45',150],['09:00',300],['12:30',300],['15:30',250],['17:00',200],['17:45',400],['18:30',600],['19:45',300],['20:30',450]]; const wg=document.getElementById('waterGrid'); let wdone=new Set();
+function renderWater(){wg.innerHTML=''; let total=0; water.forEach((w,idx)=>{if(wdone.has(idx)) total+=w[1]; const b=document.createElement('button'); b.className='waterbtn'+(wdone.has(idx)?' done':''); b.innerHTML=`<div style="font:600 12px 'DM Mono',monospace">${w[0]}</div><div style="margin-top:4px">${w[1]}ml</div>`; b.onclick=()=>{wdone.has(idx)?wdone.delete(idx):wdone.add(idx); renderWater()}; wg.appendChild(b)}); document.getElementById('waterTotal').textContent=`${total} / 3700 ml`}
+renderWater();
+const kd={1:{m:['13 quick → 6 slow','6 slow → 13 quick','6 long → 13 quick → 6 slow']},3:{m:['19 quick → 9 slow','9 slow → 19 quick','6 long → 19 quick → 9 slow']},4:{m:['25 quick → 13 slow','13 slow → 25 quick','6 long → 25 quick → 13 slow']},5:{m:['25 quick → 13 slow','13 slow → 25 quick','6 long → 25 quick → 13 slow (3–4× weekly)']}};
+function renderKegel(w){document.getElementById('kegelBox').innerHTML=`<div class="card"><h3>${w===1?'Weeks 1–2':w===5?'Maintenance':'Week '+w} Protocol</h3><div class="list"><div class="item"><div><div class="name">Morning</div><div class="dose">${kd[w].m[0]}</div></div></div><div class="item"><div><div class="name">Midday</div><div class="dose">${kd[w].m[1]}</div></div></div><div class="item"><div><div class="name">Evening</div><div class="dose">${kd[w].m[2]}</div></div></div></div></div>`}
+renderKegel(1); document.querySelectorAll('.weekbar button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.weekbar button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderKegel(Number(b.dataset.w));});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+</script>
+</body>
+</html>
